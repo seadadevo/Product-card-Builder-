@@ -1,4 +1,4 @@
-import { ChangeEvent, FormEvent, useState } from "react";
+import { ChangeEvent, FormEvent, useCallback, useState } from "react";
 import reactLogo from "./assets/react.svg";
 import viteLogo from "/vite.svg";
 import "./App.css";
@@ -64,7 +64,7 @@ const App = () => {
   const close = () => {
     setIsOpen(false);
   };
-  const openEdit = () => {
+  const openEdit = useCallback(() => {
     setIsOpenEdit(true);
     setErrors({
       title: "",
@@ -74,14 +74,16 @@ const App = () => {
       colors: "",
     });
     setTempColors(productEdit.colors);
-  };
+
+  }, [])
+  
   const closeEdit = () => {
     setIsOpenEdit(false);
   };
 
-  const openConfirmModel = () => {
-    setIsOpenConfirmModel(true);
-  };
+  const openConfirmModel = useCallback(() => {
+     setIsOpenConfirmModel(true);
+  }, [])
 
   const closeConfirmModel = () => {
     setIsOpenConfirmModel(false);
